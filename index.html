@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreeAppHub - Open App Marketplace</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="assets/logo.png" alt="FreeAppHub" class="logo">
+                <h1>FreeAppHub</h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="apps.html">Browse Apps</a>
+                <a href="leaderboard.html">Leaderboard</a>
+                <a href="developers.html">Developers</a>
+                <a href="upload.html" class="btn-primary">Upload App</a>
+            </div>
+            <div class="nav-auth">
+                <button class="btn-secondary" id="loginBtn">Login</button>
+                <button class="btn-primary" id="signupBtn">Sign Up</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">The Open App Marketplace</h1>
+                <p class="hero-subtitle">List your apps for free. No barriers. No gatekeepers. Just your apps and your users.</p>
+                <div class="hero-cta">
+                    <button class="btn-large btn-primary">Start Uploading</button>
+                    <button class="btn-large btn-secondary">Browse Apps</button>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <h3 id="totalApps">1,234</h3>
+                        <p>Total Apps</p>
+                    </div>
+                    <div class="stat">
+                        <h3 id="totalDevelopers">567</h3>
+                        <p>Developers</p>
+                    </div>
+                    <div class="stat">
+                        <h3 id="totalDownloads">89.5K</h3>
+                        <p>Downloads</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Apps -->
+    <section class="featured-section">
+        <div class="container">
+            <h2 class="section-title">Featured Apps</h2>
+            <div class="apps-grid" id="featuredApps">
+                <!-- Dynamic content loaded by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Leaderboards Preview -->
+    <section class="leaderboards-section">
+        <div class="container">
+            <h2 class="section-title">Top Charts</h2>
+            <div class="leaderboard-tabs">
+                <button class="tab-btn active" data-tab="popular">Most Popular</button>
+                <button class="tab-btn" data-tab="trending">Trending</button>
+                <button class="tab-btn" data-tab="new">New Releases</button>
+                <button class="tab-btn" data-tab="underdog">Hidden Gems</button>
+            </div>
+            <div class="leaderboard-content" id="leaderboardContent">
+                <!-- Dynamic content loaded by JavaScript -->
+            </div>
+            <a href="leaderboard.html" class="btn-secondary">View All Leaderboards</a>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories-section">
+        <div class="container">
+            <h2 class="section-title">Browse by Category</h2>
+            <div class="categories-grid">
+                <a href="apps.html?category=games" class="category-card">
+                    <span class="category-icon">🎮</span>
+                    <h3>Games</h3>
+                </a>
+                <a href="apps.html?category=productivity" class="category-card">
+                    <span class="category-icon">📊</span>
+                    <h3>Productivity</h3>
+                </a>
+                <a href="apps.html?category=tools" class="category-card">
+                    <span class="category-icon">🔧</span>
+                    <h3>Tools</h3>
+                </a>
+                <a href="apps.html?category=social" class="category-card">
+                    <span class="category-icon">💬</span>
+                    <h3>Social</h3>
+                </a>
+                <a href="apps.html?category=media" class="category-card">
+                    <span class="category-icon">🎬</span>
+                    <h3>Media</h3>
+                </a>
+                <a href="apps.html?category=education" class="category-card">
+                    <span class="category-icon">📚</span>
+                    <h3>Education</h3>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>FreeAppHub</h3>
+                    <p>The open marketplace for apps. Free. Forever.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Developers</h4>
+                    <a href="upload.html">Upload App</a>
+                    <a href="docs.html">Documentation</a>
+                    <a href="guidelines.html">Guidelines</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <a href="faq.html">FAQ</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="report.html">Report Issue</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <a href="terms.html">Terms of Service</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 FreeAppHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/home.js"></script>
+</body>
+</html>

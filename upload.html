@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload App - FreeAppHub</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="assets/logo.png" alt="FreeAppHub" class="logo">
+                <h1>FreeAppHub</h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="apps.html">Browse Apps</a>
+                <a href="leaderboard.html">Leaderboard</a>
+                <a href="developers.html">Developers</a>
+                <a href="upload.html" class="btn-primary active">Upload App</a>
+            </div>
+            <div class="nav-auth">
+                <button class="btn-secondary" id="loginBtn">Login</button>
+                <button class="btn-primary" id="signupBtn">Sign Up</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Upload Form Section -->
+    <section class="upload-section">
+        <div class="container" style="max-width: 800px;">
+            <h1 class="section-title">Upload Your App</h1>
+            <p class="text-center text-secondary mb-xl">
+                Share your creation with the world. It's free and takes just a few minutes.
+            </p>
+
+            <!-- Upload Form -->
+            <div class="upload-form-container">
+                <form id="uploadForm">
+                    <!-- App Logo -->
+                    <div class="form-group">
+                        <label class="form-label">App Logo *</label>
+                        <div class="file-upload" id="logoUpload">
+                            <input type="file" id="appLogo" accept="image/*" required>
+                            <div class="upload-content">
+                                <span style="font-size: 3rem;">📱</span>
+                                <p>Click to upload app logo</p>
+                                <small>PNG, JPG or SVG (512x512px recommended)</small>
+                            </div>
+                            <div class="preview-container" style="display: none;">
+                                <img id="logoPreview" alt="Logo preview">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- App Name -->
+                    <div class="form-group">
+                        <label class="form-label">App Name *</label>
+                        <input type="text" class="form-input" name="appName" placeholder="Enter your app name" required>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="form-group">
+                        <label class="form-label">Description *</label>
+                        <textarea class="form-textarea" name="description" placeholder="Describe what your app does and its key features" required></textarea>
+                    </div>
+
+                    <!-- Category and Platform -->
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-lg);">
+                        <div class="form-group">
+                            <label class="form-label">Category *</label>
+                            <select class="form-select" name="category" required>
+                                <option value="">Select category</option>
+                                <option value="games">🎮 Games</option>
+                                <option value="productivity">📊 Productivity</option>
+                                <option value="tools">🔧 Tools & Utilities</option>
+                                <option value="social">💬 Social</option>
+                                <option value="media">🎬 Media & Entertainment</option>
+                                <option value="education">📚 Education</option>
+                                <option value="business">💼 Business</option>
+                                <option value="health">💪 Health & Fitness</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Platform *</label>
+                            <select class="form-select" name="platform" required>
+                                <option value="">Select platform</option>
+                                <option value="android">🤖 Android (APK)</option>
+                                <option value="windows">🪟 Windows (EXE)</option>
+                                <option value="mac">🍎 macOS (DMG)</option>
+                                <option value="linux">🐧 Linux (DEB/RPM)</option>
+                                <option value="web">🌐 Web App</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Version and Size -->
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-lg);">
+                        <div class="form-group">
+                            <label class="form-label">Version *</label>
+                            <input type="text" class="form-input" name="version" placeholder="e.g., 1.0.0" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">File Size (MB) *</label>
+                            <input type="number" class="form-input" name="size" placeholder="e.g., 25" required>
+                        </div>
+                    </div>
+
+                    <!-- App File -->
+                    <div class="form-group">
+                        <label class="form-label">App File *</label>
+                        <div class="file-upload" id="appFileUpload">
+                            <input type="file" id="appFile" required>
+                            <div class="upload-content">
+                                <span style="font-size: 3rem;">📦</span>
+                                <p>Click to upload your app file</p>
+                                <small>APK, EXE, DMG, DEB, or ZIP file</small>
+                            </div>
+                            <div class="file-info" style="display: none;">
+                                <span id="fileName"></span>
+                                <span id="fileSize"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Screenshots -->
+                    <div class="form-group">
+                        <label class="form-label">Screenshots (Optional)</label>
+                        <div class="file-upload" id="screenshotsUpload">
+                            <input type="file" id="screenshots" accept="image/*" multiple>
+                            <div class="upload-content">
+                                <span style="font-size: 3rem;">🖼️</span>
+                                <p>Click to upload screenshots</p>
+                                <small>PNG or JPG (up to 5 images)</small>
+                            </div>
+                        </div>
+                        <div id="screenshotPreviews" class="screenshot-previews"></div>
+                    </div>
+
+                    <!-- Additional Info -->
+                    <div class="form-group">
+                        <label class="form-label">Website or Repository (Optional)</label>
+                        <input type="url" class="form-input" name="website" placeholder="https://yourwebsite.com">
+                    </div>
+
+                    <!-- Terms -->
+                    <div class="form-group">
+                        <label style="display: flex; align-items: start; gap: 0.5rem; cursor: pointer;">
+                            <input type="checkbox" required style="margin-top: 0.25rem;">
+                            <span style="font-size: 0.875rem;">
+                                I agree to the <a href="terms.html">Terms of Service</a> and confirm that this app 
+                                doesn't violate any copyrights, contains no malware, and complies with all applicable laws.
+                            </span>
+                        </label>
+                    </div>
+
+                    <!-- Submit Button -->
+                    <button type="submit" class="btn-primary btn-large" style="width: 100%;">
+                        🚀 Submit App for Review
+                    </button>
+
+                    <p class="text-center mt-md" style="color: var(--text-secondary); font-size: 0.875rem;">
+                        Your app will be reviewed within 24-48 hours.
+                    </p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>FreeAppHub</h3>
+                    <p>The open marketplace for apps. Free. Forever.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Developers</h4>
+                    <a href="upload.html">Upload App</a>
+                    <a href="docs.html">Documentation</a>
+                    <a href="guidelines.html">Guidelines</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <a href="faq.html">FAQ</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="report.html">Report Issue</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/upload.js"></script>
+</body>
+</html>

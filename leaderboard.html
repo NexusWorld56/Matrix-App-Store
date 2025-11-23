@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboards - FreeAppHub</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="assets/logo.png" alt="FreeAppHub" class="logo">
+                <h1>FreeAppHub</h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="apps.html">Browse Apps</a>
+                <a href="leaderboard.html" class="active">Leaderboard</a>
+                <a href="developers.html">Developers</a>
+                <a href="upload.html" class="btn-primary">Upload App</a>
+            </div>
+            <div class="nav-auth">
+                <button class="btn-secondary" id="loginBtn">Login</button>
+                <button class="btn-primary" id="signupBtn">Sign Up</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>🏆 Leaderboards</h1>
+            <p>Top apps and developers competing for the spotlight</p>
+        </div>
+    </section>
+
+    <!-- Leaderboards Section -->
+    <section class="leaderboards-main">
+        <div class="container">
+            <!-- Tabs -->
+            <div class="leaderboard-tabs">
+                <button class="tab-btn active" data-tab="popular">
+                    🔥 Most Popular
+                </button>
+                <button class="tab-btn" data-tab="trending">
+                    📈 Trending
+                </button>
+                <button class="tab-btn" data-tab="new">
+                    ⭐ New Releases
+                </button>
+                <button class="tab-btn" data-tab="underdog">
+                    💎 Hidden Gems
+                </button>
+                <button class="tab-btn" data-tab="developers">
+                    👨‍💻 Top Developers
+                </button>
+            </div>
+
+            <!-- Leaderboard Content -->
+            <div class="leaderboard-content" id="leaderboardContent">
+                <!-- Content loaded by JavaScript -->
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid" style="margin-top: var(--spacing-2xl);">
+                <div class="stat-card">
+                    <h3>📱 Total Apps</h3>
+                    <p class="stat-number" id="totalApps">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>⬇️ Total Downloads</h3>
+                    <p class="stat-number" id="totalDownloads">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>👨‍💻 Active Developers</h3>
+                    <p class="stat-number" id="totalDevelopers">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>⭐ Average Rating</h3>
+                    <p class="stat-number" id="avgRating">0</p>
+                </div>
+            </div>
+
+            <!-- Category Leaders -->
+            <div class="category-leaders" style="margin-top: var(--spacing-2xl);">
+                <h2 class="section-title">Category Leaders</h2>
+                <div class="categories-leaderboard" id="categoryLeaders">
+                    <!-- Category leaders loaded by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>FreeAppHub</h3>
+                    <p>The open marketplace for apps. Free. Forever.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Developers</h4>
+                    <a href="upload.html">Upload App</a>
+                    <a href="docs.html">Documentation</a>
+                    <a href="guidelines.html">Guidelines</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <a href="faq.html">FAQ</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="report.html">Report Issue</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <a href="terms.html">Terms of Service</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 FreeAppHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/leaderboard.js"></script>
+
+    <style>
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: var(--spacing-xl) 0;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            color: white;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .leaderboards-main {
+            padding: var(--spacing-2xl) 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .stat-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .stat-card h3 {
+            font-size: 1rem;
+            margin-bottom: var(--spacing-md);
+            color: var(--text-secondary);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 0;
+        }
+
+        .categories-leaderboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .category-leader-card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-lg);
+            transition: all 0.2s;
+        }
+
+        .category-leader-card:hover {
+            border-color: var(--primary-color);
+            box-shadow: var(--shadow-md);
+        }
+
+        .category-leader-card h3 {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .categories-leaderboard {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</body>
+</html>

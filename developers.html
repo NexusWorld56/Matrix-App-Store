@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Developers - FreeAppHub</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="assets/logo.png" alt="FreeAppHub" class="logo">
+                <h1>FreeAppHub</h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="apps.html">Browse Apps</a>
+                <a href="leaderboard.html">Leaderboard</a>
+                <a href="developers.html" class="active">Developers</a>
+                <a href="upload.html" class="btn-primary">Upload App</a>
+            </div>
+            <div class="nav-auth">
+                <button class="btn-secondary" id="loginBtn">Login</button>
+                <button class="btn-primary" id="signupBtn">Sign Up</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>👨‍💻 Developers</h1>
+            <p>Meet the creators building amazing apps</p>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-bar">
+                <input type="text" id="searchInput" class="search-input" placeholder="Search developers...">
+                <button class="btn-primary" id="searchBtn">🔍 Search</button>
+            </div>
+
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="sortFilter">Sort by:</label>
+                    <select id="sortFilter" class="filter-dropdown">
+                        <option value="downloads">Most Downloads</option>
+                        <option value="apps">Most Apps</option>
+                        <option value="name">Name (A-Z)</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>
+                        <input type="checkbox" id="verifiedFilter"> Verified Only
+                    </label>
+                </div>
+            </div>
+
+            <div class="results-info">
+                <p id="resultsCount">Showing <strong>0</strong> developers</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Developers Grid -->
+    <section class="developers-section">
+        <div class="container">
+            <div class="developers-grid" id="developersGrid">
+                <!-- Developers will be loaded here -->
+            </div>
+
+            <!-- Loading Spinner -->
+            <div id="loadingSpinner" style="display: none;">
+                <div class="spinner"></div>
+                <p class="text-center">Loading developers...</p>
+            </div>
+
+            <!-- No Results -->
+            <div id="noResults" style="display: none; text-align: center; padding: var(--spacing-2xl);">
+                <span style="font-size: 4rem;">😔</span>
+                <h2>No developers found</h2>
+                <p>Try adjusting your search terms</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-box">
+                <h2>Join Our Developer Community</h2>
+                <p>Share your apps with thousands of users worldwide. It's free and takes just minutes!</p>
+                <div style="display: flex; gap: var(--spacing-md); justify-content: center; margin-top: var(--spacing-lg);">
+                    <a href="upload.html" class="btn-primary btn-large">Upload Your First App</a>
+                    <a href="docs.html" class="btn-secondary btn-large">Read Documentation</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>FreeAppHub</h3>
+                    <p>The open marketplace for apps. Free. Forever.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Developers</h4>
+                    <a href="upload.html">Upload App</a>
+                    <a href="docs.html">Documentation</a>
+                    <a href="guidelines.html">Guidelines</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <a href="faq.html">FAQ</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="report.html">Report Issue</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <a href="terms.html">Terms of Service</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 FreeAppHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/developers.js"></script>
+
+    <style>
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: var(--spacing-xl) 0;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            color: white;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .search-section {
+            padding: var(--spacing-xl) 0;
+            background: var(--bg-secondary);
+        }
+
+        .filters {
+            display: flex;
+            gap: var(--spacing-lg);
+            flex-wrap: wrap;
+            margin-top: var(--spacing-lg);
+            align-items: center;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .filter-group label {
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .results-info {
+            margin-top: var(--spacing-lg);
+            padding-top: var(--spacing-lg);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .developers-section {
+            padding: var(--spacing-2xl) 0;
+        }
+
+        .developers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: var(--spacing-lg);
+        }
+
+        .developer-card-large {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: var(--spacing-xl);
+            text-align: center;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .developer-card-large:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-color);
+        }
+
+        .developer-avatar-large {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            margin: 0 auto var(--spacing-md);
+            object-fit: cover;
+        }
+
+        .developer-card-large h3 {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .developer-bio {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .developer-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-lg);
+            padding-top: var(--spacing-lg);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .developer-stat {
+            text-align: center;
+        }
+
+        .developer-stat-value {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .developer-stat-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+        }
+
+        .cta-section {
+            padding: var(--spacing-2xl) 0;
+            background: var(--bg-secondary);
+        }
+
+        .cta-box {
+            text-align: center;
+            padding: var(--spacing-2xl);
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            border-radius: var(--radius-xl);
+        }
+
+        .cta-box h2 {
+            color: white;
+            margin-bottom: var(--spacing-md);
+        }
+
+        .cta-box p {
+            font-size: 1.125rem;
+            opacity: 0.9;
+            margin-bottom: 0;
+        }
+
+        @media (max-width: 768px) {
+            .developers-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-box > div {
+                flex-direction: column;
+            }
+        }
+    </style>
+</body>
+</html>

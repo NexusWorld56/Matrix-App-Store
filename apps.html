@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Apps - FreeAppHub</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="assets/logo.png" alt="FreeAppHub" class="logo">
+                <h1>FreeAppHub</h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="apps.html" class="active">Browse Apps</a>
+                <a href="leaderboard.html">Leaderboard</a>
+                <a href="developers.html">Developers</a>
+                <a href="upload.html" class="btn-primary">Upload App</a>
+            </div>
+            <div class="nav-auth">
+                <button class="btn-secondary" id="loginBtn">Login</button>
+                <button class="btn-primary" id="signupBtn">Sign Up</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Browse Apps</h1>
+            <p>Discover amazing apps from talented developers around the world</p>
+        </div>
+    </section>
+
+    <!-- Search and Filters -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-bar">
+                <input type="text" id="searchInput" class="search-input" placeholder="Search apps...">
+                <button class="btn-primary" id="searchBtn">🔍 Search</button>
+            </div>
+
+            <div class="filters">
+                <div class="filter-group">
+                    <label for="categoryFilter">Category:</label>
+                    <select id="categoryFilter" class="filter-dropdown">
+                        <option value="">All Categories</option>
+                        <option value="games">Games</option>
+                        <option value="productivity">Productivity</option>
+                        <option value="tools">Tools</option>
+                        <option value="social">Social</option>
+                        <option value="media">Media</option>
+                        <option value="education">Education</option>
+                        <option value="business">Business</option>
+                        <option value="health">Health</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="platformFilter">Platform:</label>
+                    <select id="platformFilter" class="filter-dropdown">
+                        <option value="">All Platforms</option>
+                        <option value="android">Android</option>
+                        <option value="windows">Windows</option>
+                        <option value="mac">macOS</option>
+                        <option value="linux">Linux</option>
+                        <option value="web">Web</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="sortFilter">Sort by:</label>
+                    <select id="sortFilter" class="filter-dropdown">
+                        <option value="downloads">Most Downloads</option>
+                        <option value="rating">Highest Rated</option>
+                        <option value="recent">Most Recent</option>
+                        <option value="name">Name (A-Z)</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label>
+                        <input type="checkbox" id="verifiedFilter"> Verified Only
+                    </label>
+                </div>
+            </div>
+
+            <div class="results-info">
+                <p id="resultsCount">Showing <strong>0</strong> apps</p>
+                <button class="btn-secondary btn-small" id="clearFilters">Clear Filters</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Apps Grid -->
+    <section class="apps-section">
+        <div class="container">
+            <div class="apps-grid" id="appsGrid">
+                <!-- Apps will be loaded here by JavaScript -->
+            </div>
+
+            <!-- Loading Spinner -->
+            <div id="loadingSpinner" style="display: none;">
+                <div class="spinner"></div>
+                <p class="text-center">Loading apps...</p>
+            </div>
+
+            <!-- No Results -->
+            <div id="noResults" style="display: none; text-align: center; padding: var(--spacing-2xl);">
+                <span style="font-size: 4rem;">😔</span>
+                <h2>No apps found</h2>
+                <p>Try adjusting your filters or search terms</p>
+            </div>
+
+            <!-- Load More Button -->
+            <div class="text-center mt-xl">
+                <button class="btn-primary btn-large" id="loadMoreBtn" style="display: none;">
+                    Load More Apps
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>FreeAppHub</h3>
+                    <p>The open marketplace for apps. Free. Forever.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Developers</h4>
+                    <a href="upload.html">Upload App</a>
+                    <a href="docs.html">Documentation</a>
+                    <a href="guidelines.html">Guidelines</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <a href="faq.html">FAQ</a>
+                    <a href="contact.html">Contact</a>
+                    <a href="report.html">Report Issue</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Legal</h4>
+                    <a href="terms.html">Terms of Service</a>
+                    <a href="privacy.html">Privacy Policy</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 FreeAppHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/apps.js"></script>
+
+    <style>
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: white;
+            padding: var(--spacing-xl) 0;
+            text-align: center;
+        }
+
+        .page-header h1 {
+            color: white;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .search-section {
+            padding: var(--spacing-xl) 0;
+            background: var(--bg-secondary);
+        }
+
+        .filters {
+            display: flex;
+            gap: var(--spacing-lg);
+            flex-wrap: wrap;
+            margin-top: var(--spacing-lg);
+            align-items: center;
+        }
+
+        .filter-group {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .filter-group label {
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .results-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: var(--spacing-lg);
+            padding-top: var(--spacing-lg);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .apps-section {
+            padding: var(--spacing-2xl) 0;
+        }
+
+        @media (max-width: 768px) {
+            .filters {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .filter-group {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .results-info {
+                flex-direction: column;
+                gap: var(--spacing-md);
+            }
+        }
+    </style>
+</body>
+</html>

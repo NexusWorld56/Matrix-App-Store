@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>App Details - FreeAppHub</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/responsive.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <img src="assets/logo.png" alt="FreeAppHub" class="logo">
+                <h1>FreeAppHub</h1>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="apps.html">Browse Apps</a>
+                <a href="leaderboard.html">Leaderboard</a>
+                <a href="developers.html">Developers</a>
+                <a href="upload.html" class="btn-primary">Upload App</a>
+            </div>
+            <div class="nav-auth">
+                <button class="btn-secondary" id="loginBtn">Login</button>
+                <button class="btn-primary" id="signupBtn">Sign Up</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- App Details Section -->
+    <section class="app-details-section">
+        <div class="container">
+            <!-- Loading State -->
+            <div id="loadingState" style="text-align: center; padding: var(--spacing-2xl);">
+                <div class="spinner"></div>
+                <p>Loading app details...</p>
+            </div>
+
+            <!-- App Not Found -->
+            <div id="notFoundState" style="display: none; text-align: center; padding: var(--spacing-2xl);">
+                <span style="font-size: 4rem;">😕</span>
+                <h2>App Not Found</h2>
+                <p>The app you're looking for doesn't exist.</p>
+                <a href="apps.html" class="btn-primary mt-lg">Browse Apps</a>
+            </div>
+
+            <!-- App Content -->
+            <div id="appContent" style="display: none;">
+                <!-- App Header -->
+                <div class="app-header">
+                    <div class="app-header-main">
+                        <img id="appLogo" class="app-logo-large" alt="App Logo">
+                        <div class="app-header-info">
+                            <h1 id="appName">App Name</h1>
+                            <p class="app-developer-link">
+                                By <a href="#" id="developerLink">Developer Name</a>
+                                <span id="verifiedBadge" style="display: none;">✓</span>
+                            </p>
+                            <div class="app-meta">
+                                <span id="appCategory" class="tag"></span>
+                                <span id="appPlatform" class="tag platform"></span>
+                                <span id="appVersion" class="badge badge-primary"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="app-header-actions">
+                        <div class="app-rating-large">
+                            <div class="rating-number" id="ratingNumber">4.5</div>
+                            <div class="stars" id="ratingStars">★★★★★</div>
+                            <div class="rating-count" id="ratingCount">1,234 ratings</div>
+                        </div>
+                        <button class="btn-primary btn-large" id="downloadBtn">
+                            ⬇️ Download
+                        </button>
+                    </div>
+                </div>
+
+                <!-- App Stats -->
+                <div class="app-stats-bar">
+                    <div class="stat-item">
+                        <span class="stat-value" id="downloads">0</span>
+                        <span class="stat-label">Downloads</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="size">0 MB</span>
+                        <span class="stat-label">Size</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="releaseDate">Jan 2024</span>
+                        <span class="stat-label">Released</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="version">1.0.0</span>
+                        <span class="stat-label">Version</span>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div class="app-section">
+                    <h2>About This App</h2>
+                    <p id="appDescription" class="app-description-full"></p>
+                </div>
+
+                <!-- Screenshots -->
+                <div class="app-section" id="screenshotsSection" style="display: none;">
+                    <h2>Screenshots</h2>
+                    <div class="screenshots-gallery" id="screenshotsGallery">
+                        <!-- Screenshots loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Similar Apps -->
+                <div class="app-section">
+                    <h2>Similar Apps</h2>
+                    <div class="apps-grid" id="similarApps">
+                        <!-- Similar apps loaded dynamically -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>FreeAppHub</h3>
+                    <p>The open marketplace for apps. Free. Forever.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Developers</h4>
+                    <a href="upload.html">Upload App</a>
+                    <a href="docs.html">Documentation</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <a href="faq.html">FAQ</a>
+                    <a href="contact.html">Contact</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="js/main.js"></script>
+    <script type="module" src="js/app-details.js"></script>
+
+    <style>
+        .app-details-section {
+            padding: var(--spacing-2xl) 0;
+        }
+
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-xl);
+            padding: var(--spacing-xl);
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+        }
+
+        .app-header-main {
+            display: flex;
+            gap: var(--spacing-lg);
+            flex: 1;
+        }
+
+        .app-logo-large {
+            width: 128px;
+            height: 128px;
+            border-radius: var(--radius-lg);
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .app-header-info h1 {
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .app-developer-link a {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .app-meta {
+            display: flex;
+            gap: var(--spacing-sm);
+            flex-wrap: wrap;
+            margin-top: var(--spacing-md);
+        }
+
+        .app-header-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: var(--spacing-lg);
+        }
+
+        .app-rating-large {
+            text-align: center;
+        }
+
+        .rating-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .rating-count {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .app-stats-bar {
+            display: flex;
+            justify-content: space-around;
+            gap: var(--spacing-lg);
+            padding: var(--spacing-lg);
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            display: block;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--text-secondary);
+        }
+
+        .app-section {
+            margin-bottom: var(--spacing-2xl);
+        }
+
+        .app-section h2 {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .app-description-full {
+            line-height: 1.8;
+            font-size: 1.125rem;
+        }
+
+        .screenshots-gallery {
+            display: flex;
+            gap: var(--spacing-md);
+            overflow-x: auto;
+            padding: var(--spacing-md) 0;
+        }
+
+        .screenshot {
+            flex-shrink: 0;
+            width: 300px;
+            height: 200px;
+            object-fit: cover;
+            border-radius: var(--radius-md);
+            border: 2px solid var(--border-color);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .screenshot:hover {
+            transform: scale(1.05);
+            border-color: var(--primary-color);
+        }
+
+        @media (max-width: 768px) {
+            .app-header {
+                flex-direction: column;
+            }
+
+            .app-header-main {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .app-logo-large {
+                margin: 0 auto;
+            }
+
+            .app-stats-bar {
+                flex-wrap: wrap;
+                gap: var(--spacing-md);
+            }
+
+            .stat-item {
+                flex: 1 1 40%;
+            }
+        }
+    </style>
+</body>
+</html>
